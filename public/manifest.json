@@ -1,0 +1,19 @@
+{
+  "name": "SENTINEL - Mental Health Early Warning System",
+  "short_name": "SENTINEL",
+  "description": "AI-powered early warning system for mental health monitoring",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#F5F2EC",
+  "theme_color": "#8C7864",
+  "orientation": "portrait-primary",
+  "categories": ["health", "medical", "lifestyle"],
+  "icons": [
+    {
+      "src": "/vite.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

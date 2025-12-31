@@ -6,6 +6,7 @@ import { CheckIn } from './pages/CheckIn';
 import { Dashboard } from './pages/Dashboard';
 import { Intervention } from './pages/Intervention';
 import { Profile } from './pages/Profile';
+import { NotFound } from './pages/NotFound';
 
 function App() {
   return (
@@ -18,7 +19,8 @@ function App() {
         <Route path="/dashboard" element={<Dashboard />} />
         <Route path="/intervention" element={<Intervention />} />
         <Route path="/profile" element={<Profile />} />
-        <Route path="*" element={<Navigate to="/" replace />} />
+        <Route path="/404" element={<NotFound />} />
+        <Route path="*" element={<Navigate to="/404" replace />} />
       </Routes>
     </BrowserRouter>
   );

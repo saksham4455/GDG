@@ -1,4 +1,4 @@
-import { ReactNode } from 'react';
+﻿import { ReactNode } from 'react';
 
 interface ButtonProps {
   children: ReactNode;
@@ -9,6 +9,7 @@ interface ButtonProps {
   disabled?: boolean;
   size?: 'sm' | 'md' | 'lg';
   className?: string;
+  loading?: boolean;
 }
 
 export function Button({
@@ -20,6 +21,7 @@ export function Button({
   disabled = false,
   size = 'md',
   className = '',
+  loading = false,
 }: ButtonProps) {
   const sizes = {
     sm: 'px-4 py-2 text-sm',
@@ -27,23 +29,32 @@ export function Button({
     lg: 'px-8 py-4 text-lg',
   };
 
-  const baseStyles = 'rounded-lg font-medium transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed';
+  const baseStyles = 'rounded-lg font-medium transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center';
 
   const variants = {
-    primary: 'bg-slate-700 text-white hover:bg-slate-800 focus:ring-slate-500',
-    secondary: 'bg-slate-200 text-slate-800 hover:bg-slate-300 focus:ring-slate-400',
-    outline: 'border-2 border-slate-300 text-slate-700 hover:border-slate-400 hover:bg-slate-50 focus:ring-slate-400',
-    danger: 'bg-red-600 text-white hover:bg-red-700 focus:ring-red-500',
+    primary: 'bg-[#8C7864] text-white hover:bg-[#4E4034] focus:ring-[#B7A996] shadow-sm hover:shadow-md',
+    secondary: 'bg-[#D9D2C6] text-[#4E4034] hover:bg-[#B7A996] focus:ring-[#8C7864] shadow-sm hover:shadow-md',
+    outline: 'border-2 border-[#B7A996] text-[#8C7864] hover:border-[#8C7864] hover:bg-[#F5F2EC] focus:ring-[#B7A996]',
+    danger: 'bg-red-600 text-white hover:bg-red-700 focus:ring-red-500 shadow-sm hover:shadow-md',
   };
 
   return (
     <button
       type={type}
       onClick={onClick}
-      disabled={disabled}
-      className={`${baseStyles} ${sizes[size]} ${variants[variant]} ${fullWidth ? 'w-full' : ''} ${className}`}
+      disabled={disabled || loading}
+      className={`${baseStyles} ${sizes[size]} ${variants[variant]} ${fullWidth ? 'w-full' : ''} ${!disabled && !loading ? 'hover:shadow-lg active:scale-[0.98]' : ''} ${className}`}
+      aria-disabled={disabled || loading}
+      aria-busy={loading}
     >
-      {children}
+      {loading ? (
+        <span className="flex items-center justify-center gap-2">
+          <span className="w-4 h-4 border-2 border-current border-t-transparent rounded-full animate-spin" />
+          Loading...
+        </span>
+      ) : (
+        children
+      )}
     </button>
   );
 }

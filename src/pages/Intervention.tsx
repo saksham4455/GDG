@@ -1,13 +1,14 @@
 import { useState } from 'react';
-import { Heart, Users, Phone, CheckCircle, Wind } from 'lucide-react';
-import { Button } from '../components/Button';
+import { Heart, Users, Phone, CheckCircle, Wind, ArrowLeft } from 'lucide-react';import { useNavigate } from 'react-router-dom';import { Button } from '../components/Button';
 import { Card } from '../components/Card';
 import { Layout } from '../components/Layout';
-
-type RiskLevel = 'green' | 'yellow' | 'orange' | 'red';
+import { BreathingExercise } from '../components/BreathingExercise';
+import { CrisisSupport } from '../components/CrisisSupport';
+import { useApp } from '../context/AppContext';
 
 export function Intervention() {
-  const currentRiskLevel: RiskLevel = 'yellow';
+  const navigate = useNavigate();
+  const { currentRiskLevel } = useApp();
   const [completedActions, setCompletedActions] = useState<string[]>([]);
 
   const interventionContent = {
@@ -22,6 +23,22 @@ export function Intervention() {
           description: 'Take 2 minutes to write down three things you appreciate today.',
           color: 'text-green-700',
           bgColor: 'bg-green-50',
+        },
+        {
+          id: 'movement',
+          icon: Wind,
+          title: 'Mindful Movement',
+          description: 'Spend 10 minutes on gentle activity: stretching, walking, or yoga.',
+          color: 'text-[#8C7864]',
+          bgColor: 'bg-[#F5F2EC]',
+        },
+        {
+          id: 'social',
+          icon: Users,
+          title: 'Social Connection',
+          description: 'Spend quality time with a friend or loved one, even just a brief chat.',
+          color: 'text-[#8C7864]',
+          bgColor: 'bg-[#F5F2EC]',
         },
       ],
     },
@@ -72,8 +89,8 @@ export function Intervention() {
           icon: Phone,
           title: 'Professional Support',
           description: 'Consider reaching out to a counselor or therapist. Early support can make a significant difference.',
-          color: 'text-slate-700',
-          bgColor: 'bg-slate-50',
+          color: 'text-[#8C7864]',
+          bgColor: 'bg-[#F5F2EC]',
         },
       ],
     },
@@ -94,8 +111,8 @@ export function Intervention() {
           icon: Heart,
           title: 'Contact Your Healthcare Provider',
           description: 'Reach out to your therapist, doctor, or mental health professional immediately.',
-          color: 'text-slate-700',
-          bgColor: 'bg-slate-50',
+          color: 'text-[#8C7864]',
+          bgColor: 'bg-[#F5F2EC]',
         },
         {
           id: 'emergency',
@@ -122,11 +139,24 @@ export function Intervention() {
   return (
     <Layout showNav>
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-        <div className="mb-8">
-          <h1 className="text-3xl font-bold text-slate-900 mb-2">
+        {/* Back Button */}
+        <div className="mb-6">
+          <Button
+            variant="outline"
+            onClick={() => navigate('/dashboard')}
+            className="flex items-center gap-2 hover:scale-105 transition-transform"
+          >
+            <ArrowLeft className="w-4 h-4" />
+            Back to Dashboard
+          </Button>
+        </div>
+
+        {/* Page Header */}
+        <div className="mb-8 text-center space-y-2 animate-fade-in">
+          <h1 className="text-4xl font-bold text-[#4E4034]">
             {content.title}
           </h1>
-          <p className="text-slate-600">
+          <p className="text-lg text-[#8C7864]">
             {content.subtitle}
           </p>
         </div>
@@ -165,10 +195,10 @@ export function Intervention() {
                   </div>
 
                   <div className="flex-1">
-                    <h3 className="text-lg font-semibold text-slate-900 mb-2">
+                    <h3 className="text-lg font-semibold text-[#4E4034] mb-2">
                       {action.title}
                     </h3>
-                    <p className="text-slate-600 mb-4">
+                    <p className="text-[#8C7864] mb-4">
                       {action.description}
                     </p>
 
@@ -206,6 +236,19 @@ export function Intervention() {
             </div>
           </div>
         </Card>
+
+        {(currentRiskLevel === 'orange' || currentRiskLevel === 'yellow') && (
+          <Card>
+            <h3 className="text-lg font-semibold text-[#4E4034] mb-4">
+              Guided Breathing Exercise
+            </h3>
+            <BreathingExercise />
+          </Card>
+        )}
+
+        {(currentRiskLevel === 'orange' || currentRiskLevel === 'red') && (
+          <CrisisSupport />
+        )}
       </div>
     </Layout>
   );

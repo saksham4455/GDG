@@ -1,3 +1,136 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+@layer base {
+  * {
+    @apply transition-colors duration-200;
+  }
+  
+  body {
+    @apply bg-[#F5F2EC] antialiased;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+  
+  html {
+    scroll-behavior: smooth;
+  }
+  
+  /* Better text alignment and spacing */
+  h1, h2, h3, h4, h5, h6 {
+    line-height: 1.2;
+    letter-spacing: -0.01em;
+  }
+  
+  p {
+    line-height: 1.6;
+  }
+}
+
+@layer components {
+  /* Loading spinner */
+  .spinner {
+    border: 3px solid #D9D2C6;
+    border-top-color: #8C7864;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+  }
+  
+  /* Fade in animation */
+  .fade-in {
+    animation: fadeIn 0.3s ease-in;
+  }
+  
+  /* Slide up animation */
+  .slide-up {
+    animation: slideUp 0.4s ease-out;
+  }
+  
+  /* Focus visible for accessibility */
+  .focus-ring {
+    @apply focus:outline-none focus:ring-2 focus:ring-[#B7A996] focus:ring-offset-2;
+  }
+  
+  /* Center content utilities */
+  .center-content {
+    @apply flex items-center justify-center;
+  }
+  
+  .center-x {
+    @apply flex justify-center;
+  }
+  
+  .center-y {
+    @apply flex items-center;
+  }
+  
+  /* Vertical alignment helpers */
+  .v-center {
+    @apply flex flex-col items-center;
+  }
+  
+  .v-start {
+    @apply flex flex-col items-start;
+  }
+  
+  .v-end {
+    @apply flex flex-col items-end;
+  }
+}
+
+@layer utilities {
+  /* Custom scrollbar */
+  .scrollbar-custom::-webkit-scrollbar {
+    width: 8px;
+  }
+  
+  .scrollbar-custom::-webkit-scrollbar-track {
+    @apply bg-[#F5F2EC];
+  }
+  
+  .scrollbar-custom::-webkit-scrollbar-thumb {
+    @apply bg-[#D9D2C6] rounded-full;
+  }
+  
+  .scrollbar-custom::-webkit-scrollbar-thumb:hover {
+    @apply bg-[#B7A996];
+  }
+  
+  /* Text alignment utilities */
+  .balance-text {
+    text-wrap: balance;
+  }
+  
+  .pretty-text {
+    text-wrap: pretty;
+  }
+}
+
+@keyframes spin {
+  to { 
+    transform: rotate(360deg); 
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

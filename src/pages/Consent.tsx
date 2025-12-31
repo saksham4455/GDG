@@ -1,18 +1,33 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { Shield, AlertCircle } from 'lucide-react';
+import { Shield, AlertCircle, CheckCircle } from 'lucide-react';
 import { Button } from '../components/Button';
 import { Checkbox } from '../components/Checkbox';
 import { Card } from '../components/Card';
-import { Layout } from '../components/Layout';
+import { Header } from '../components/Header';
+import { Footer } from '../components/Footer';
+import { useApp } from '../context/AppContext';
 
 export function Consent() {
   const navigate = useNavigate();
+  const { setConsentPreferences } = useApp();
   const [textAnalysis, setTextAnalysis] = useState(false);
   const [voiceAnalysis, setVoiceAnalysis] = useState(false);
   const [trendTracking, setTrendTracking] = useState(false);
   const [acknowledgeNoDiagnosis, setAcknowledgeNoDiagnosis] = useState(false);
   const [acknowledgeDataOwnership, setAcknowledgeDataOwnership] = useState(false);
+  const [showSuccess, setShowSuccess] = useState(false);
+
+  const consents = [
+    textAnalysis,
+    voiceAnalysis,
+    trendTracking,
+    acknowledgeNoDiagnosis,
+    acknowledgeDataOwnership,
+  ];
+  const completedCount = consents.filter(Boolean).length;
+  const totalCount = consents.length;
+  const progress = (completedCount / totalCount) * 100;
 
   const allConsentsGiven =
     textAnalysis &&
@@ -21,34 +36,82 @@ export function Consent() {
     acknowledgeNoDiagnosis &&
     acknowledgeDataOwnership;
 
+  useEffect(() => {
+    if (allConsentsGiven) {
+      setShowSuccess(true);
+    } else {
+      setShowSuccess(false);
+    }
+  }, [allConsentsGiven]);
+
   const handleContinue = () => {
     if (allConsentsGiven) {
-      navigate('/auth');
+      setConsentPreferences({
+        textAnalysis,
+        voiceAnalysis,
+        trendTracking,
+        acknowledgeNoDiagnosis,
+        acknowledgeDataOwnership,
+      });
+      navigate('/dashboard');
     }
   };
 
   return (
-    <Layout>
-      <div className="min-h-screen py-12 px-4 sm:px-6 lg:px-8">
+    <div className="min-h-screen bg-[#F5F2EC] flex flex-col">
+      <Header />
+      
+      <div className="flex-1 py-12 px-4 sm:px-6 lg:px-8">
         <div className="max-w-2xl mx-auto">
-          <div className="text-center mb-8">
+          {/* Progress Bar */}
+          <div className="mb-6">
+            <div className="flex justify-between items-center mb-2">
+              <span className="text-sm font-semibold text-[#8C7864]">
+                Progress: {completedCount}/{totalCount}
+              </span>
+              <span className="text-sm font-bold text-[#4E4034]">
+                {Math.round(progress)}%
+              </span>
+            </div>
+            <div className="w-full bg-[#D9D2C6] rounded-full h-3 overflow-hidden shadow-inner">
+              <div
+                className="h-full bg-gradient-to-r from-[#B7A996] to-[#8C7864] transition-all duration-500 ease-out rounded-full"
+                style={{ width: `${progress}%` }}
+              />
+            </div>
+          </div>
+
+          <div className="text-center mb-8 animate-fade-in">
             <div className="flex justify-center mb-4">
-              <div className="bg-slate-100 p-3 rounded-xl">
-                <Shield className="w-8 h-8 text-slate-700" />
+              <div className="bg-gradient-to-br from-[#B7A996] to-[#8C7864] p-3 rounded-xl shadow-lg">
+                <Shield className="w-8 h-8 text-white" />
               </div>
             </div>
-            <h1 className="text-3xl font-bold text-slate-900 mb-2">
+            <h1 className="text-4xl font-bold text-[#4E4034] mb-2">
               Consent & Ethics
             </h1>
-            <p className="text-slate-600">
+            <p className="text-lg text-[#8C7864]">
               Your privacy and autonomy are fundamental. Review and consent to how SENTINEL works.
             </p>
           </div>
 
-          <Card className="mb-6">
-            <h2 className="text-lg font-semibold text-slate-900 mb-4">
+          <Card className="mb-6 hover:shadow-xl transition-shadow duration-300">
+            <h2 className="text-lg font-semibold text-[#4E4034] mb-4">
               Data Collection Permissions
             </h2>
+            {showSuccess && (
+              <div className="mb-4 p-4 bg-green-50 border-2 border-green-200 rounded-lg flex items-center gap-3 animate-slide-up">
+                <CheckCircle className="w-6 h-6 text-green-600 flex-shrink-0" />
+                <div>
+                  <p className="text-sm font-semibold text-green-900">
+                    All consents provided! 🎉
+                  </p>
+                  <p className="text-xs text-green-700">
+                    You're ready to continue to your dashboard.
+                  </p>
+                </div>
+              </div>
+            )}
             <div className="space-y-4">
               <Checkbox
                 label="Text Analysis"
@@ -111,11 +174,13 @@ export function Consent() {
             I Agree & Continue
           </Button>
 
-          <p className="text-center text-sm text-slate-500 mt-4">
+          <p className="text-center text-sm text-[#B7A996] mt-4">
             By continuing, you agree to use SENTINEL responsibly and consult healthcare professionals for any medical concerns.
           </p>
         </div>
       </div>
-    </Layout>
+      
+      <Footer />
+    </div>
   );
 }

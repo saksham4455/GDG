@@ -15,7 +15,7 @@ export function Textarea({
 }: TextareaProps) {
   return (
     <div className="space-y-2">
-      <label className="block text-sm font-medium text-slate-700">
+      <label className="block text-sm font-semibold text-[#4E4034]">
         {label}
       </label>
       <textarea
@@ -23,7 +23,8 @@ export function Textarea({
         onChange={(e) => onChange(e.target.value)}
         placeholder={placeholder}
         rows={rows}
-        className="w-full px-4 py-3 rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-slate-400 focus:border-transparent transition-all resize-none"
+        className="w-full px-4 py-3 rounded-lg border-2 border-[#D9D2C6] bg-white text-[#4E4034] placeholder-[#B7A996] focus:outline-none focus:ring-2 focus:ring-[#8C7864] focus:border-[#8C7864] hover:border-[#B7A996] transition-all duration-200 resize-none scrollbar-custom shadow-sm hover:shadow-md"
+        aria-label={label}
       />
     </div>
   );

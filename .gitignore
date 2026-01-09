@@ -22,3 +22,16 @@ dist-ssr
 *.sw?
 .env
 node_modules
+
+# Python
+backend/venv/
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+env/
+venv/
+ENV/
+env.bak/
+venv.bak/
